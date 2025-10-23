@@ -1,0 +1,9 @@
+# Byte-compiled / optimized / DLL files
+assesment_1/__pycache__/
+assesment_2/__pycache__/
+assesment_1/.venv/
+assesment_2/.venv/
+assesment_1/.env
+assesment_2/.env
+assesment_1/indices/
+assesment_2/indices/

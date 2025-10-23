@@ -1,0 +1,654 @@
+{
+	"info": {
+		"_postman_id": "financial-rag-system",
+		"name": "Financial RAG System API",
+		"description": "Complete API collection for the Financial RAG System - Mini RAG with Financial Data",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "System Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check if the system is running and healthy"
+					},
+					"response": []
+				},
+				{
+					"name": "System Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"stats"
+							]
+						},
+						"description": "Get system statistics including document counts and index information"
+					},
+					"response": []
+				},
+				{
+					"name": "Root Endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Get basic system information"
+					},
+					"response": []
+				}
+			],
+			"description": "System health and monitoring endpoints"
+		},
+		{
+			"name": "Main Query Endpoint",
+			"item": [
+				{
+					"name": "Semantic Query - FAQ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"What is a mutual fund?\",\n    \"retrieval_mode\": \"semantic\",\n    \"k\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query using semantic search for FAQ questions"
+					},
+					"response": []
+				},
+				{
+					"name": "Lexical Query - Fund Performance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"Which funds have the best Sharpe ratio?\",\n    \"retrieval_mode\": \"lexical\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query using lexical search for fund performance questions"
+					},
+					"response": []
+				},
+				{
+					"name": "Hybrid Query - Fund Categories",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"Show me large cap equity funds\",\n    \"retrieval_mode\": \"hybrid\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query using hybrid search combining semantic and lexical approaches"
+					},
+					"response": []
+				},
+				{
+					"name": "Technical Query - CAGR",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"What is CAGR and how is it calculated?\",\n    \"retrieval_mode\": \"semantic\",\n    \"k\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query about technical financial terms"
+					},
+					"response": []
+				},
+				{
+					"name": "Fund Comparison Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"Compare Axis Bluechip Fund with HDFC Top 100 Fund\",\n    \"retrieval_mode\": \"hybrid\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query for comparing specific funds"
+					},
+					"response": []
+				},
+				{
+					"name": "Risk Assessment Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"Which funds have the lowest volatility?\",\n    \"retrieval_mode\": \"lexical\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query about fund risk characteristics"
+					},
+					"response": []
+				}
+			],
+			"description": "Main query endpoint with different retrieval modes and query types"
+		},
+		{
+			"name": "Direct Search Endpoints",
+			"item": [
+				{
+					"name": "Semantic Search - Best Performing Funds",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/search/semantic?query=best performing funds&k=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"search",
+								"semantic"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "best performing funds"
+								},
+								{
+									"key": "k",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Direct semantic search for best performing funds"
+					},
+					"response": []
+				},
+				{
+					"name": "Semantic Search - Balanced Funds",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/search/semantic?query=balanced funds&k=3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"search",
+								"semantic"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "balanced funds"
+								},
+								{
+									"key": "k",
+									"value": "3"
+								}
+							]
+						},
+						"description": "Semantic search for balanced funds"
+					},
+					"response": []
+				},
+				{
+					"name": "Lexical Search - Sharpe Ratio",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/search/lexical?query=Sharpe ratio&k=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"search",
+								"lexical"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "Sharpe ratio"
+								},
+								{
+									"key": "k",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Lexical search for Sharpe ratio related content"
+					},
+					"response": []
+				},
+				{
+					"name": "Lexical Search - CAGR",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/search/lexical?query=CAGR&k=3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"search",
+								"lexical"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "CAGR"
+								},
+								{
+									"key": "k",
+									"value": "3"
+								}
+							]
+						},
+						"description": "Lexical search for CAGR related content"
+					},
+					"response": []
+				},
+				{
+					"name": "Hybrid Search - Small Cap Funds",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/search/hybrid?query=small cap funds&k=5&alpha=0.7",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"search",
+								"hybrid"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "small cap funds"
+								},
+								{
+									"key": "k",
+									"value": "5"
+								},
+								{
+									"key": "alpha",
+									"value": "0.7"
+								}
+							]
+						},
+						"description": "Hybrid search for small cap funds with 70% semantic weight"
+					},
+					"response": []
+				},
+				{
+					"name": "Hybrid Search - Debt Funds",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/search/hybrid?query=debt funds&k=3&alpha=0.5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"search",
+								"hybrid"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "debt funds"
+								},
+								{
+									"key": "k",
+									"value": "3"
+								},
+								{
+									"key": "alpha",
+									"value": "0.5"
+								}
+							]
+						},
+						"description": "Hybrid search for debt funds with balanced weighting"
+					},
+					"response": []
+				}
+			],
+			"description": "Direct search endpoints for testing individual retrieval methods"
+		},
+		{
+			"name": "Advanced Queries",
+			"item": [
+				{
+					"name": "High Risk High Return Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"Which funds offer high returns with high risk?\",\n    \"retrieval_mode\": \"hybrid\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query for high risk-high return funds"
+					},
+					"response": []
+				},
+				{
+					"name": "Tax Saving Funds Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"What are ELSS funds and their benefits?\",\n    \"retrieval_mode\": \"semantic\",\n    \"k\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query about tax saving funds (ELSS)"
+					},
+					"response": []
+				},
+				{
+					"name": "Index Fund Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"What is an index fund and how does it work?\",\n    \"retrieval_mode\": \"semantic\",\n    \"k\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query about index funds"
+					},
+					"response": []
+				},
+				{
+					"name": "Fund Selection Criteria Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"How do I choose the right mutual fund for investment?\",\n    \"retrieval_mode\": \"hybrid\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Query about fund selection criteria"
+					},
+					"response": []
+				}
+			],
+			"description": "Advanced financial queries testing different aspects of the system"
+		},
+		{
+			"name": "Error Testing",
+			"item": [
+				{
+					"name": "Invalid Retrieval Mode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"test query\",\n    \"retrieval_mode\": \"invalid_mode\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Test error handling for invalid retrieval mode"
+					},
+					"response": []
+				},
+				{
+					"name": "Empty Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"\",\n    \"retrieval_mode\": \"semantic\",\n    \"k\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Test handling of empty query"
+					},
+					"response": []
+				},
+				{
+					"name": "Large K Value",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"test query\",\n    \"retrieval_mode\": \"semantic\",\n    \"k\": 100\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/query",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Test handling of large k value"
+					},
+					"response": []
+				}
+			],
+			"description": "Error handling and edge case testing"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}

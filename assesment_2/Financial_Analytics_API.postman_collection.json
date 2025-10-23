@@ -1,0 +1,563 @@
+{
+	"info": {
+		"_postman_id": "financial-analytics-api",
+		"name": "Financial Analytics API",
+		"description": "Comprehensive API collection for Financial Data ETL & Analytics system with fund performance metrics, portfolio analysis, and AI-powered insights.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Core Endpoints",
+			"item": [
+				{
+					"name": "Root - API Information",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": ["{{base_url}}"],
+							"path": [""]
+						},
+						"description": "Get basic API information and available endpoints."
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						},
+						"description": "Check API health status and data loading status."
+					},
+					"response": []
+				},
+				{
+					"name": "Data Quality Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/data/quality",
+							"host": ["{{base_url}}"],
+							"path": ["data", "quality"]
+						},
+						"description": "Get data quality report from the cleaning process."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fund Analytics",
+			"item": [
+				{
+					"name": "Funds Summary",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/summary",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "summary"]
+						},
+						"description": "Get summary analytics for all funds with top performers."
+					},
+					"response": []
+				},
+				{
+					"name": "Fund Details - F001",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/F001",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "F001"]
+						},
+						"description": "Get detailed metrics for fund F001 (Axis Bluechip Fund)."
+					},
+					"response": []
+				},
+				{
+					"name": "Fund Details - F002",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/F002",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "F002"]
+						},
+						"description": "Get detailed metrics for fund F002 (HDFC Top 100 Fund)."
+					},
+					"response": []
+				},
+				{
+					"name": "Fund Metrics - F001 (All)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/F001/metrics",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "F001", "metrics"]
+						},
+						"description": "Get all metrics for fund F001."
+					},
+					"response": []
+				},
+				{
+					"name": "Fund Metrics - F001 (CAGR only)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/F001/metrics?metric=cagr",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "F001", "metrics"],
+							"query": [
+								{
+									"key": "metric",
+									"value": "cagr"
+								}
+							]
+						},
+						"description": "Get only CAGR metric for fund F001."
+					},
+					"response": []
+				},
+				{
+					"name": "Fund Metrics - F001 (Sharpe Ratio only)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/F001/metrics?metric=sharpe_ratio",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "F001", "metrics"],
+							"query": [
+								{
+									"key": "metric",
+									"value": "sharpe_ratio"
+								}
+							]
+						},
+						"description": "Get only Sharpe ratio for fund F001."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fund Rankings",
+			"item": [
+				{
+					"name": "Rankings by Sharpe Ratio",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/rankings/sharpe_ratio?limit=5",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "rankings", "sharpe_ratio"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Get top 5 funds ranked by Sharpe ratio."
+					},
+					"response": []
+				},
+				{
+					"name": "Rankings by CAGR",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/rankings/cagr_%?limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "rankings", "cagr_%"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get top 10 funds ranked by CAGR."
+					},
+					"response": []
+				},
+				{
+					"name": "Rankings by Volatility (Lowest)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/rankings/volatility_%?limit=5",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "rankings", "volatility_%"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Get top 5 funds with lowest volatility (most stable)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Portfolio Analytics",
+			"item": [
+				{
+					"name": "Analyze Portfolio - Equal Weight",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"F001\": 0.2,\n  \"F002\": 0.2,\n  \"F003\": 0.2,\n  \"F004\": 0.2,\n  \"F005\": 0.2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/portfolio/analyze",
+							"host": ["{{base_url}}"],
+							"path": ["portfolio", "analyze"]
+						},
+						"description": "Analyze a portfolio with equal weights (20% each for 5 funds)."
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze Portfolio - Concentrated",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"F001\": 0.4,\n  \"F002\": 0.3,\n  \"F003\": 0.2,\n  \"F004\": 0.1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/portfolio/analyze",
+							"host": ["{{base_url}}"],
+							"path": ["portfolio", "analyze"]
+						},
+						"description": "Analyze a concentrated portfolio with higher weights in top performers."
+					},
+					"response": []
+				},
+				{
+					"name": "Optimize Portfolio",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/portfolio/optimize",
+							"host": ["{{base_url}}"],
+							"path": ["portfolio", "optimize"]
+						},
+						"description": "Get optimized portfolio weights using equal weights as baseline."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AI-Powered Features",
+			"item": [
+				{
+					"name": "AI Fund Insights - F001",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ai/insights/F001",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "insights", "F001"]
+						},
+						"description": "Get AI-powered insights for fund F001 (requires OpenAI API key)."
+					},
+					"response": []
+				},
+				{
+					"name": "AI Fund Insights - F002",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ai/insights/F002",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "insights", "F002"]
+						},
+						"description": "Get AI-powered insights for fund F002 (requires OpenAI API key)."
+					},
+					"response": []
+				},
+				{
+					"name": "AI Risk Profile - F001",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ai/risk-profile/F001",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "risk-profile", "F001"]
+						},
+						"description": "Get AI-powered risk profile classification for fund F001 (requires OpenAI API key)."
+					},
+					"response": []
+				},
+				{
+					"name": "AI Market Insights",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ai/market-insights",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "market-insights"]
+						},
+						"description": "Get AI-powered market insights for all funds (requires OpenAI API key)."
+					},
+					"response": []
+				},
+				{
+					"name": "AI Portfolio Recommendations - Conservative",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"F001\": 0.3,\n  \"F002\": 0.3,\n  \"F003\": 0.2,\n  \"F004\": 0.2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/ai/portfolio-recommendations?risk_tolerance=conservative",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "portfolio-recommendations"],
+							"query": [
+								{
+									"key": "risk_tolerance",
+									"value": "conservative"
+								}
+							]
+						},
+						"description": "Get AI-powered portfolio recommendations for conservative risk tolerance (requires OpenAI API key)."
+					},
+					"response": []
+				},
+				{
+					"name": "AI Portfolio Recommendations - Moderate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"F001\": 0.25,\n  \"F002\": 0.25,\n  \"F003\": 0.25,\n  \"F004\": 0.25\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/ai/portfolio-recommendations?risk_tolerance=moderate",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "portfolio-recommendations"],
+							"query": [
+								{
+									"key": "risk_tolerance",
+									"value": "moderate"
+								}
+							]
+						},
+						"description": "Get AI-powered portfolio recommendations for moderate risk tolerance (requires OpenAI API key)."
+					},
+					"response": []
+				},
+				{
+					"name": "AI Portfolio Recommendations - Aggressive",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"F001\": 0.1,\n  \"F002\": 0.4,\n  \"F003\": 0.3,\n  \"F004\": 0.2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/ai/portfolio-recommendations?risk_tolerance=aggressive",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "portfolio-recommendations"],
+							"query": [
+								{
+									"key": "risk_tolerance",
+									"value": "aggressive"
+								}
+							]
+						},
+						"description": "Get AI-powered portfolio recommendations for aggressive risk tolerance (requires OpenAI API key)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test Scenarios",
+			"item": [
+				{
+					"name": "Complete Fund Analysis Workflow",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/summary",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "summary"]
+						},
+						"description": "Step 1: Get overall fund summary to identify top performers."
+					},
+					"response": []
+				},
+				{
+					"name": "Detailed Analysis of Top Fund",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/funds/F002",
+							"host": ["{{base_url}}"],
+							"path": ["funds", "F002"]
+						},
+						"description": "Step 2: Get detailed analysis of the top-performing fund (F002)."
+					},
+					"response": []
+				},
+				{
+					"name": "Portfolio Construction",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"F001\": 0.15,\n  \"F002\": 0.35,\n  \"F003\": 0.25,\n  \"F004\": 0.15,\n  \"F005\": 0.10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/portfolio/analyze",
+							"host": ["{{base_url}}"],
+							"path": ["portfolio", "analyze"]
+						},
+						"description": "Step 3: Analyze a constructed portfolio with weighted allocation."
+					},
+					"response": []
+				},
+				{
+					"name": "AI-Enhanced Analysis",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ai/insights/F002",
+							"host": ["{{base_url}}"],
+							"path": ["ai", "insights", "F002"]
+						},
+						"description": "Step 4: Get AI-powered insights for the top-performing fund (requires OpenAI API key)."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}

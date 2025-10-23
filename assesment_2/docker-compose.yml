@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  financial-analytics-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - RISK_FREE_RATE=${RISK_FREE_RATE:-4.0}
+      - HOST=0.0.0.0
+      - PORT=8000
+    volumes:
+      - ./fund_navs_10funds.csv:/app/fund_navs_10funds.csv
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
